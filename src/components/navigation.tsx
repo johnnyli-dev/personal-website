@@ -10,7 +10,6 @@ const navLinks = [
   { href: "/background", label: "Background" },
   { href: "/projects", label: "Projects" },
   { href: "/my-thoughts", label: "My Thoughts" },
-  { href: "/cv", label: "CV" },
 ]
 
 export function Navigation() {
