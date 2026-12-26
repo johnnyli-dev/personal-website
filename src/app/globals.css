@@ -2,31 +2,32 @@
 @import 'tw-animate-css';
 
 :root {
-  --background: #EDEDE9;
-  --foreground: #222222;
-  --card: #e8e8e3;
-  --card-foreground: #222222;
-  --primary: #222222;
-  --primary-foreground: #EDEDE9;
-  --secondary: #555555;
-  --secondary-foreground: #EDEDE9;
-  --muted: #e8e8e3;
-  --muted-foreground: #555555;
-  --accent: #444444;
-  --accent-foreground: #EDEDE9;
-  --border: #d5d5d0;
-  --input: #d5d5d0;
-  --ring: #444444;
+  /* Dark theme shared by every page, matching the home page */
+  --background: #1B1513;
+  --foreground: #F4F3EF;
+  --card: #241D1B;
+  --card-foreground: #F4F3EF;
+  --primary: #F4F3EF;
+  --primary-foreground: #1B1513;
+  --secondary: #A8A39E;
+  --secondary-foreground: #1B1513;
+  --muted: #241D1B;
+  --muted-foreground: #A8A39E;
+  --accent: #E9B730;
+  --accent-foreground: #1B1513;
+  --border: #3A322F;
+  --input: #3A322F;
+  --ring: #F4F3EF;
   --radius: 0.625rem;
 
-  --color-text: #222222;
-  --color-text-secondary: #555555;
-  --color-surface: #e8e8e3;
-  --color-bg: #EDEDE9;
-  --color-border: #d5d5d0;
-  --color-accent: #444444;
+  --color-text: #F4F3EF;
+  --color-text-secondary: #A8A39E;
+  --color-surface: #241D1B;
+  --color-bg: #1B1513;
+  --color-border: #3A322F;
+  --color-accent: #E9B730;
 
-  /* Home page palette: dark/paper sections with a gold accent */
+  /* Report palette used by the home page sections, header, and footer */
   --report-dark: #1B1513;
   --report-paper: #F4F3EF;
   --report-gold: #E9B730;

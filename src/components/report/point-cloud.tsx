@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react"
 
 type Vec3 = [number, number, number]
-export type Shape = "torus" | "trefoil" | "lorenz"
+export type Shape = "torus" | "trefoil" | "lorenz" | "mobius" | "klein" | "sphere"
 
 const COUNT = 240
 
@@ -32,6 +32,28 @@ const SHAPES: Record<Shape, () => Vec3[]> = {
         Math.cos(t) - 2 * Math.cos(2 * t) + tube * Math.sin(a),
         -Math.sin(3 * t) + tube * Math.cos(a + 1),
       ]
+    }),
+  mobius: () =>
+    Array.from({ length: COUNT }, (_, i) => {
+      const u = (i / COUNT) * Math.PI * 2
+      const v = (((i * 0.618034) % 1) - 0.5) * 0.9
+      return [(1 + v * Math.cos(u / 2)) * Math.cos(u), v * Math.sin(u / 2), (1 + v * Math.cos(u / 2)) * Math.sin(u)]
+    }),
+  // Figure-8 immersion of the Klein bottle in R^3.
+  klein: () =>
+    Array.from({ length: COUNT }, (_, i) => {
+      const u = (i / COUNT) * Math.PI * 2
+      const v = (i * 2.399963) % (Math.PI * 2)
+      const r = 1.6 + Math.cos(u / 2) * Math.sin(v) - Math.sin(u / 2) * Math.sin(2 * v)
+      return [r * Math.cos(u), Math.sin(u / 2) * Math.sin(v) + Math.cos(u / 2) * Math.sin(2 * v), r * Math.sin(u)]
+    }),
+  // Fibonacci lattice: near-uniform points on S^2.
+  sphere: () =>
+    Array.from({ length: COUNT }, (_, i) => {
+      const y = 1 - (2 * (i + 0.5)) / COUNT
+      const r = Math.sqrt(1 - y * y)
+      const phi = i * 2.399963
+      return [r * Math.cos(phi), y, r * Math.sin(phi)]
     }),
   lorenz: () => {
     const sigma = 10, rho = 28, beta = 8 / 3, dt = 0.005

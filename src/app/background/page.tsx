@@ -1,4 +1,5 @@
 import styles from "./timeline.module.css";
+import { PageHeader } from "@/components/report/page-header";
 
 export const metadata = {
   title: "Background | Jonathan Li",
@@ -8,17 +9,20 @@ export const metadata = {
 export default function BackgroundPage() {
   return (
     <div className="min-h-screen">
-      <div className="max-w-[900px] mx-auto px-6 py-16 md:py-24">
-        <h1 className={`text-4xl md:text-5xl font-medium tracking-tight text-foreground ${styles.pageTitle}`}>
-          Background
-        </h1>
+      <div className="max-w-[1000px] mx-auto px-6 py-16 md:py-24">
+        <PageHeader
+          eyebrow="Education · Experience · Research"
+          title="Background"
+          shape="mobius"
+          caption="Möbius strip, χ = 0"
+        />
 
         <div className={styles.timeline}>
           <div className={styles.timelineTrack}>
             <div className={`${styles.timelineItem} ${styles.sectionLabel}`}>
               <div className={styles.timelineNode} />
               <div className={styles.timelineContent}>
-                <h2 className="text-lg font-medium text-foreground">Education</h2>
+                <h2 className="font-[family-name:var(--font-serif)] text-3xl leading-none tracking-tight text-foreground">Education</h2>
               </div>
             </div>
 
@@ -44,7 +48,7 @@ export default function BackgroundPage() {
             <div className={`${styles.timelineItem} ${styles.sectionLabel}`}>
               <div className={styles.timelineNode} />
               <div className={styles.timelineContent}>
-                <h2 className="text-lg font-medium text-foreground">Experience</h2>
+                <h2 className="font-[family-name:var(--font-serif)] text-3xl leading-none tracking-tight text-foreground">Experience</h2>
               </div>
             </div>
 
@@ -103,7 +107,7 @@ export default function BackgroundPage() {
             <div className={`${styles.timelineItem} ${styles.sectionLabel}`}>
               <div className={styles.timelineNode} />
               <div className={styles.timelineContent}>
-                <h2 className="text-lg font-medium text-foreground">Research</h2>
+                <h2 className="font-[family-name:var(--font-serif)] text-3xl leading-none tracking-tight text-foreground">Research</h2>
               </div>
             </div>
 
