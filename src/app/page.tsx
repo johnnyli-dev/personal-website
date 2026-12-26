@@ -1,126 +1,143 @@
 import Link from "next/link"
 import { getAllPosts } from "@/lib/posts"
 import { ScrollReveal } from "@/components/scroll-reveal"
+import { RipsHero } from "@/components/report/rips-hero"
+import { PointCloud } from "@/components/report/point-cloud"
+import { Timeline, type Span } from "@/components/report/timeline"
+import { NowList, NOW_UPDATED } from "@/components/report/now-list"
 import { ArrowRight } from "lucide-react"
+
+const SPANS: Span[] = [
+  { label: "Airspace Technologies", start: [2024, 5], end: [2024, 8] },
+  { label: "Scale AI", start: [2025, 6], end: [2025, 8] },
+  { label: "Stanford SAIL", start: [2025, 7], end: "now" },
+  { label: "Apple VPG", start: [2026, 5], end: [2026, 8] },
+  { label: "Berkeley CED", start: [2026, 9], end: "now" },
+]
+
+const DARK = "bg-[var(--report-dark)] text-[var(--report-paper)]"
+const SERIF = "font-[family-name:var(--font-serif)] tracking-tight"
+
+function SectionHead({ title, children }: { title: string; children?: React.ReactNode }) {
+  return (
+    <ScrollReveal>
+      <h2 className={`${SERIF} text-5xl md:text-6xl leading-[1.02]`}>{title}</h2>
+      {children}
+    </ScrollReveal>
+  )
+}
+
+function LinkRow({ links }: { links: { href: string; label: string }[] }) {
+  return (
+    <div className="mt-14 md:mt-20 pt-5 border-t border-current/20 flex flex-col gap-3 sm:flex-row sm:justify-between text-xs">
+      {links.map(({ href, label }) => (
+        <Link
+          key={href}
+          href={href}
+          className="group inline-flex items-center gap-2 underline underline-offset-4 decoration-current/40 hover:decoration-current"
+        >
+          {label}
+          <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+        </Link>
+      ))}
+    </div>
+  )
+}
 
 export default function HomePage() {
   const recentPosts = getAllPosts().slice(0, 3)
 
   return (
-    <div className="min-h-screen">
-      <div className="max-w-[900px] mx-auto px-6 py-16 md:py-24">
-        <ScrollReveal delay={0}>
-          <h1 className="text-6xl md:text-7xl font-medium tracking-tight mb-16 text-foreground">
-            Hey!
-          </h1>
-        </ScrollReveal>
-
-        <div className="space-y-8 text-lg leading-relaxed text-muted-foreground">
+    <div className="-mt-16 -mb-20">
+      {/* Hero, extended up under the fixed header */}
+      <section className={`relative overflow-hidden min-h-svh pt-16 flex flex-col ${DARK}`}>
+        <RipsHero />
+        <div className="relative flex-1 flex flex-col items-center justify-center text-center px-6 py-24 pointer-events-none">
+          <ScrollReveal delay={0}>
+            <span className="inline-block border border-current/50 px-2.5 py-1 font-mono text-[11px]">
+              AM + CS &apos;27
+            </span>
+          </ScrollReveal>
           <ScrollReveal delay={0.1}>
-            <p>
-              My name is <strong className="text-foreground font-medium">Jonathan Li</strong>,
-              I&apos;m studying <strong className="text-foreground font-medium">Applied Mathematics</strong> and{" "}
-              <strong className="text-foreground font-medium">Computer Science</strong> at{" "}
-              <strong className="text-foreground font-medium">UC Berkeley</strong>. I like building
-              things involving <strong className="text-foreground font-medium">Math, CS, and Data Science</strong>.
-              I&apos;m currently super interested in Computational Mathematics, Abstract Algebra, and Mixed Reality.
-            </p>
+            <h1 className={`${SERIF} mt-6 text-7xl md:text-9xl leading-[0.9]`}>Jonathan Li</h1>
           </ScrollReveal>
-
           <ScrollReveal delay={0.2}>
-            <p>
-              This past summer, I was at <strong className="text-foreground font-medium">Apple</strong> as
-              a Software Engineering Intern in the{" "}
-              <strong className="text-foreground font-medium">Vision Products Group</strong>, where I built
-              Python and C++ pipelines that parse crash logs, classify failure modes, and dispatch{" "}
-              <strong className="text-foreground font-medium">agent-based repair loops</strong> that propose
-              fixes and validate them on VMs before they ship. Previously, I worked at{" "}
-              <strong className="text-foreground font-medium">Scale AI</strong> as a Product Management
-              Intern and <strong className="text-foreground font-medium">Airspace Technologies</strong> as a
-              Data Analyst Intern.
-            </p>
-          </ScrollReveal>
-
-          <ScrollReveal delay={0.3}>
-            <p>
-              These days I&apos;m back at Berkeley and doing research on two fronts. I&apos;m a machine
-              learning researcher at{" "}
-              <strong className="text-foreground font-medium">Stanford AI Lab (SAIL)</strong>, where I work
-              on <strong className="text-foreground font-medium">AI cybersecurity benchmarks</strong> —
-              building the containerized environments and evaluation infrastructure used to measure what
-              autonomous agents can actually do. I also recently joined a project at{" "}
-              <strong className="text-foreground font-medium">
-                UC Berkeley&apos;s College of Environmental Design
-              </strong>{" "}
-              with Prof. Yehuda Kalay, simulating{" "}
-              <strong className="text-foreground font-medium">
-                emergency egress in high-rise residential buildings
-              </strong>
-              . We combine discrete-event simulation with{" "}
-              <strong className="text-foreground font-medium">reinforcement learning</strong> to model how
-              individual residents actually decide to evacuate during a fire, rather than assuming one
-              average occupant — so a floor plan can be stress-tested long before it gets built.
-            </p>
-          </ScrollReveal>
-
-          <ScrollReveal delay={0.4}>
-            <p>
-              In my free time, I enjoy <strong className="text-foreground font-medium">playing volleyball</strong>,{" "}
-              <strong className="text-foreground font-medium">golfing</strong>,{" "}
-              <strong className="text-foreground font-medium">traveling</strong>, and{" "}
-              <strong className="text-foreground font-medium">trying new foods</strong>.
-            </p>
-          </ScrollReveal>
-
-          <ScrollReveal delay={0.5}>
-            <p>
-              I try to jot down my thoughts about a great variety of things. Feel free to{" "}
-              <Link
-                href="/my-thoughts"
-                className="text-foreground font-medium underline underline-offset-4 hover:opacity-70 transition-opacity"
-              >
-                check them out
-              </Link>{" "}
-              if you are interested!
+            <p className="mt-6 max-w-sm text-sm leading-relaxed opacity-80">
+              Applied mathematics and computer science at UC Berkeley. Researching AI security at
+              Stanford and fire evacuation at Berkeley.
             </p>
           </ScrollReveal>
         </div>
+        <div className="relative px-6 md:px-10 pb-24 md:pb-10 max-w-xs pointer-events-none">
+          <div className="w-3 h-px bg-current mb-4" />
+          <p className="text-xs leading-relaxed opacity-80">
+            Previously at Apple&apos;s Vision Products Group, Scale AI, and Airspace Technologies.
+          </p>
+        </div>
+      </section>
 
-        {recentPosts.length > 0 && (
-          <ScrollReveal delay={0.6} className="mt-20">
-            <div className="border-t border-border pt-12">
-              <h2 className="text-sm font-mono uppercase tracking-wider text-muted-foreground mb-8">
-                Recent Thoughts
-              </h2>
+      {/* Experience */}
+      <section className={DARK}>
+        <div className="max-w-[1100px] mx-auto px-6 md:px-10 py-16 md:py-24">
+          <div className="flex flex-col-reverse gap-10 md:flex-row md:justify-between md:items-start">
+            <SectionHead title="Where I've been." />
+            <PointCloud shape="trefoil" tone="dark" caption="trefoil knot, 3₁" />
+          </div>
+          <div className="mt-12 md:mt-16">
+            <p className="text-xs mb-5 opacity-80">2024 → 2027</p>
+            <Timeline spans={SPANS} />
+          </div>
+          <LinkRow links={[{ href: "/background", label: "Full background" }]} />
+        </div>
+      </section>
 
-              <div className="space-y-4">
-                {recentPosts.map((post) => (
-                  <Link
-                    key={post.slug}
-                    href={`/my-thoughts/${post.slug}`}
-                    className="group flex items-baseline justify-between py-3 border-b border-border/50 hover:border-border transition-colors"
-                  >
-                    <span className="text-foreground group-hover:opacity-70 transition-opacity">
-                      {post.title}
-                    </span>
-                    <span className="font-mono text-sm text-muted-foreground ml-4 shrink-0">
-                      {post.date}
-                    </span>
-                  </Link>
-                ))}
-              </div>
 
-              <Link
-                href="/my-thoughts"
-                className="inline-flex items-center gap-2 mt-8 text-sm font-mono text-muted-foreground hover:text-foreground transition-colors group"
-              >
-                All posts
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
+      {/* Now */}
+      <section className={DARK}>
+        <div className="max-w-[1100px] mx-auto px-6 md:px-10 py-16 md:py-24">
+          <div className="flex flex-col-reverse gap-10 md:flex-row md:justify-between md:items-start">
+            <div className="flex-1 max-w-2xl">
+              <SectionHead title="Now.">
+                <p className="mt-4 font-mono text-xs opacity-60">Updated {NOW_UPDATED}</p>
+              </SectionHead>
+              <ScrollReveal delay={0.1} className="mt-10">
+                <NowList />
+              </ScrollReveal>
             </div>
-          </ScrollReveal>
-        )}
-      </div>
+            <PointCloud shape="torus" tone="dark" caption="T² ⊂ ℝ³" />
+          </div>
+          <LinkRow links={[{ href: "/projects", label: "Projects" }]} />
+        </div>
+      </section>
+
+
+      {/* Notes */}
+      {recentPosts.length > 0 && (
+        <section className={DARK}>
+          <div className="max-w-[1100px] mx-auto px-6 md:px-10 py-16 md:py-24">
+            <div className="flex flex-col-reverse gap-10 md:flex-row md:justify-between md:items-start">
+              <div className="flex-1 max-w-2xl">
+                <SectionHead title="Notes, mostly on math." />
+                <ScrollReveal delay={0.1} className="mt-10">
+                  {recentPosts.map((post) => (
+                    <Link
+                      key={post.slug}
+                      href={`/my-thoughts/${post.slug}`}
+                      className="group flex items-baseline justify-between gap-6 py-4 border-b border-current/15 hover:border-current/40 transition-colors"
+                    >
+                      <span className="group-hover:opacity-70 transition-opacity">{post.title}</span>
+                      <span className="font-mono text-xs opacity-60 shrink-0">{post.date}</span>
+                    </Link>
+                  ))}
+                </ScrollReveal>
+              </div>
+              <PointCloud shape="lorenz" tone="dark" caption="Lorenz, ρ = 28" />
+            </div>
+            <LinkRow links={[{ href: "/my-thoughts", label: "All posts" }]} />
+          </div>
+        </section>
+      )}
+
     </div>
   )
 }

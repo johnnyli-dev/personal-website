@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
+import { Inter, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Navigation } from "@/components/navigation";
 import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next";
@@ -15,6 +15,12 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
 });
 
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-serif",
+});
+
 export const metadata: Metadata = {
   title: "Jonathan Li",
   description:
@@ -27,10 +33,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${geistMono.variable} ${serif.variable}`}>
       <body className="font-sans antialiased bg-background text-foreground min-h-screen">
         <Navigation />
-        <main className="pt-20">{children}</main>
+        <main className="pt-16">{children}</main>
         <Footer />
         <Analytics />
       </body>

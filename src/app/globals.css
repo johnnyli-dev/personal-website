@@ -25,6 +25,11 @@
   --color-bg: #EDEDE9;
   --color-border: #d5d5d0;
   --color-accent: #444444;
+
+  /* Home page palette: dark/paper sections with a gold accent */
+  --report-dark: #1B1513;
+  --report-paper: #F4F3EF;
+  --report-gold: #E9B730;
 }
 
 @theme inline {
@@ -57,6 +62,11 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+  }
+  /* The root paints the overscroll area, so keep it dark to match the header and footer. */
+  html {
+    background-color: var(--report-dark);
+    overscroll-behavior-y: none;
   }
   body {
     @apply bg-background text-foreground;
