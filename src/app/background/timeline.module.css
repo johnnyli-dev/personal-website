@@ -2,10 +2,10 @@
 
 @keyframes drawLine {
   from {
-    height: 0
+    transform: scaleY(0);
   }
   to {
-    height: calc(100% - var(--line-end-offset, 6rem));
+    transform: scaleY(1);
   }
 }
 
@@ -38,14 +38,6 @@
   }
 }
 
-/* Page title */
-
-.pageTitle {
-  animation: fadeIn 0.4s ease-out both;
-  padding-left: 7px;
-  padding-bottom: 1.5rem;
-}
-
 /* Timeline container */
 
 .timeline {
@@ -53,14 +45,22 @@
   padding-left: 28px;
 }
 
-.timeline::before {
+/* Track wraps every item except the last, so the line ends at the last node
+   regardless of how tall the final entry is. bottom = -(last entry margin-top + node top) */
+.timelineTrack {
+  position: relative;
+}
+
+.timelineTrack::before {
   content: '';
   position: absolute;
-  left: 11.25px;
+  left: -16.75px;
   top: 7px;
+  bottom: calc(-1.75rem - 7px);
   width: 1.5px;
-  height: 0;
   background: var(--color-border);
+  transform: scaleY(0);
+  transform-origin: top;
   animation: drawLine 2s ease forwards;
 }
 
@@ -72,15 +72,17 @@
   animation: fadeIn 0.3s ease-out forwards;
 }
 
-/* Dividers are children 3 and 8; timelineItems are 1,2,4,5,6,7,9,10 */
-.timelineItem:nth-child(1)  { animation-delay: 0s; }
-.timelineItem:nth-child(2)  { animation-delay: 0.10s; }
-.timelineItem:nth-child(4)  { animation-delay: 0.30s; }
-.timelineItem:nth-child(5)  { animation-delay: 0.45s; }
-.timelineItem:nth-child(6)  { animation-delay: 0.60s; }
-.timelineItem:nth-child(7)  { animation-delay: 0.75s; }
-.timelineItem:nth-child(9)  { animation-delay: 1.00s; }
-.timelineItem:nth-child(10) { animation-delay: 1.30s; }
+/* Inside the track, dividers are children 3 and 8; timelineItems are 1,2,4,5,6,7,9,10.
+   The final entry sits directly in .timeline after the track. */
+.timelineTrack > .timelineItem:nth-child(1)  { animation-delay: 0s; }
+.timelineTrack > .timelineItem:nth-child(2)  { animation-delay: 0.10s; }
+.timelineTrack > .timelineItem:nth-child(4)  { animation-delay: 0.30s; }
+.timelineTrack > .timelineItem:nth-child(5)  { animation-delay: 0.45s; }
+.timelineTrack > .timelineItem:nth-child(6)  { animation-delay: 0.60s; }
+.timelineTrack > .timelineItem:nth-child(7)  { animation-delay: 0.75s; }
+.timelineTrack > .timelineItem:nth-child(9)  { animation-delay: 1.00s; }
+.timelineTrack > .timelineItem:nth-child(10) { animation-delay: 1.15s; }
+.timeline > .timelineItem                    { animation-delay: 1.30s; }
 
 /* Timeline content (slides in from left) */
 
@@ -90,14 +92,15 @@
   animation: revealEntry 0.4s ease-out forwards;
 }
 
-.timelineItem:nth-child(1)  .timelineContent { animation-delay: 0.08s; }
-.timelineItem:nth-child(2)  .timelineContent { animation-delay: 0.18s; }
-.timelineItem:nth-child(4)  .timelineContent { animation-delay: 0.38s; }
-.timelineItem:nth-child(5)  .timelineContent { animation-delay: 0.53s; }
-.timelineItem:nth-child(6)  .timelineContent { animation-delay: 0.68s; }
-.timelineItem:nth-child(7)  .timelineContent { animation-delay: 0.83s; }
-.timelineItem:nth-child(9)  .timelineContent { animation-delay: 1.08s; }
-.timelineItem:nth-child(10) .timelineContent { animation-delay: 1.38s; }
+.timelineTrack > .timelineItem:nth-child(1)  .timelineContent { animation-delay: 0.08s; }
+.timelineTrack > .timelineItem:nth-child(2)  .timelineContent { animation-delay: 0.18s; }
+.timelineTrack > .timelineItem:nth-child(4)  .timelineContent { animation-delay: 0.38s; }
+.timelineTrack > .timelineItem:nth-child(5)  .timelineContent { animation-delay: 0.53s; }
+.timelineTrack > .timelineItem:nth-child(6)  .timelineContent { animation-delay: 0.68s; }
+.timelineTrack > .timelineItem:nth-child(7)  .timelineContent { animation-delay: 0.83s; }
+.timelineTrack > .timelineItem:nth-child(9)  .timelineContent { animation-delay: 1.08s; }
+.timelineTrack > .timelineItem:nth-child(10) .timelineContent { animation-delay: 1.23s; }
+.timeline > .timelineItem                    .timelineContent { animation-delay: 1.38s; }
 
 /* Timeline nodes */
 
@@ -143,9 +146,9 @@
 }
 
 /* First divider (between Education and Experience) */
-.timelineDivider:nth-child(3) .dividerLine { animation-delay: 0.20s; }
+.timelineTrack > .timelineDivider:nth-child(3) .dividerLine { animation-delay: 0.20s; }
 /* Second divider (between Experience and Research) */
-.timelineDivider:nth-child(8) .dividerLine { animation-delay: 0.90s; }
+.timelineTrack > .timelineDivider:nth-child(8) .dividerLine { animation-delay: 0.90s; }
 
 /* Experience entries */
 
@@ -185,18 +188,14 @@
     padding-left: 22px;
   }
 
-  .timeline::before {
-    left: 10.25px;
+  .timelineTrack::before {
+    left: -11.75px;
   }
 
   .timelineNode {
     left: -15px;
     width: 8px;
     height: 8px;
-  }
-
-  .timeline::before {
-    --line-end-offset: 10rem;
   }
 
   .entryHeader {
@@ -212,14 +211,9 @@
 /* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
-  .pageTitle {
+  .timelineTrack::before {
     animation: none;
-    opacity: 1;
-  }
-
-  .timeline::before {
-    animation: none;
-    height: calc(100% - var(--line-end-offset, 5rem));
+    transform: none;
   }
 
   .timelineItem {

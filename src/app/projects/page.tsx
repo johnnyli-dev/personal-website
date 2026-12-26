@@ -1,7 +1,8 @@
 import Link from "next/link"
 import { getAllProjects } from "@/lib/projects"
 import { ScrollReveal } from "@/components/scroll-reveal"
-import { ExternalLink, Github } from "lucide-react"
+import { PageHeader } from "@/components/report/page-header"
+import { ArrowRight, ExternalLink, Github } from "lucide-react"
 
 export const metadata = {
   title: "Projects | Jonathan Li",
@@ -13,53 +14,40 @@ export default function ProjectsPage() {
 
   return (
     <div className="min-h-screen">
-      <div className="max-w-[900px] mx-auto px-6 py-16 md:py-24">
-        <ScrollReveal>
-          <h1 className="text-4xl md:text-5xl font-medium tracking-tight mb-16 text-foreground">
-            Projects
-          </h1>
-        </ScrollReveal>
+      <div className="max-w-[1000px] mx-auto px-6 py-16 md:py-24">
+        <PageHeader
+          eyebrow={`${projects.length} project${projects.length === 1 ? "" : "s"}`}
+          title="Projects"
+          intro="Things I've built, mostly where data, simulation, and people meet."
+          shape="klein"
+          caption="Klein bottle, figure-8"
+        />
 
-        <div className="space-y-6">
+        <div className="border-t border-border">
           {projects.map((project, index) => (
-            <ScrollReveal key={project.slug} delay={0.1 * (index + 1)}>
+            <ScrollReveal key={project.slug} delay={0.08 * (index + 1)}>
               <Link
                 href={`/projects/${project.slug}`}
-                className="group block border border-border rounded-lg p-6 hover:border-foreground/20 transition-colors"
+                className="group grid gap-4 md:grid-cols-[8rem_1fr_auto] md:gap-8 py-8 border-b border-border hover:border-foreground/40 transition-colors"
               >
-                <div className="flex items-start justify-between gap-4 mb-3">
-                  <h2 className="text-xl font-medium text-foreground group-hover:opacity-70 transition-opacity">
+                <span className="font-mono text-xs text-muted-foreground pt-2">{project.date}</span>
+
+                <div>
+                  <h2 className="font-[family-name:var(--font-serif)] text-3xl md:text-4xl leading-[1.05] tracking-tight text-foreground group-hover:opacity-70 transition-opacity text-balance">
                     {project.title}
                   </h2>
-                  <span className="font-mono text-sm text-muted-foreground shrink-0">
-                    {project.date}
-                  </span>
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                    {project.description}
+                  </p>
+                  <p className="mt-4 font-mono text-[11px] text-muted-foreground">
+                    {project.tags.join(" · ")}
+                  </p>
                 </div>
 
-                <p className="text-muted-foreground mb-4">
-                  {project.description}
-                </p>
-
-                <div className="flex items-center gap-4">
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-xs font-mono px-2 py-1 rounded bg-border/50 text-muted-foreground"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex items-center gap-3 ml-auto shrink-0">
-                    {project.github && (
-                      <Github className="w-4 h-4 text-muted-foreground" />
-                    )}
-                    {project.link && (
-                      <ExternalLink className="w-4 h-4 text-muted-foreground" />
-                    )}
-                  </div>
+                <div className="flex items-center gap-3 md:pt-2 text-muted-foreground">
+                  {project.github && <Github className="w-4 h-4" />}
+                  {project.link && <ExternalLink className="w-4 h-4" />}
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:text-foreground transition-all" />
                 </div>
               </Link>
             </ScrollReveal>
